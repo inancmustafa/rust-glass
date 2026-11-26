@@ -1,0 +1,53 @@
+# cargo-deny policy for the FNSS internal use of rust-glass.
+# Run: cargo deny check   (or scripts/guvenlik-tarama.ps1 for every check)
+
+[graph]
+# Only the platforms we ship on. Add more targets here when needed.
+targets = [
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+]
+all-features = true
+
+[advisories]
+version = 2
+# Known vulnerabilities fail the check; unmaintained crates are reported.
+unmaintained = "workspace"
+yanked = "deny"
+ignore = []
+
+[licenses]
+version = 2
+# Permissive licenses that allow closed source, commercial use.
+# Copyleft (GPL, LGPL, AGPL, MPL...) is not on the list and fails the check.
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "BSL-1.0",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Unlicense",
+]
+confidence-threshold = 0.9
+# The allow list is a company policy, not a list of what is used today.
+unused-allowed-license = "allow"
+
+[bans]
+# Duplicate versions are common in GPU stacks; report them, do not fail.
+multiple-versions = "warn"
+wildcards = "deny"
+# Path dependencies inside the workspace (showcase -> rust-glass) are not wildcards.
+allow-wildcard-paths = true
+
+[sources]
+# Only crates.io. No git dependencies or other registries.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

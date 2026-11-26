@@ -21,3 +21,6 @@ CLAUDE.local.md
 
 # Output of headless renders
 /captures/
+
+# Output of scripts/guvenlik-tarama.ps1
+/guvenlik-rapor/
